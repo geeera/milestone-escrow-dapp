@@ -1,0 +1,43 @@
+<header>
+  <div>
+    <p class="tag">Pet project. Demo chain in your browser, no real money.</p>
+    <h1>Paid when the work is done</h1>
+  </div>
+  <p>The client locks the budget in an Ethereum contract. Each milestone pays out on approval, and every step has a time limit, so nobody can hold the money hostage.</p>
+</header>
+
+@if (store.isReady()) {
+  <app-money-rail />
+
+  <div class="desk">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="roles" role="group" aria-label="Act as">
+          @for (role of roles; track role.id) {
+            <button type="button" [id]="'role-' + role.id" [attr.aria-pressed]="store.role() === role.id" (click)="store.role.set(role.id)">{{ role.label }}</button>
+          }
+        </div>
+        <div class="wallet">
+          <span>Wallet <b>{{ formatEth(wallet()) }} ETH</b></span>
+          <button type="button" [class.quiet]="!hasCredit()" [disabled]="!hasCredit() || store.isBusy()" (click)="store.withdraw()">Withdraw {{ formatEth(credit()) }} ETH</button>
+        </div>
+      </div>
+      <p class="error" role="alert">{{ store.error() }}</p>
+      <ul>
+        @for (milestone of store.milestones(); track milestone.index) {
+          <li>
+            <div class="what">
+              <b>{{ milestone.title }}</b>
+              <span>{{ formatEth(milestone.amount) }} ETH, {{ statusLabels[milestone.status].toLowerCase() }}@if (milestone.status === 'funded') {, due {{ formatDate(milestone.deadline) }}}</span>
+            </div>
+            <app-milestone-actions [milestone]="milestone" />
+          </li>
+        }
+      </ul>
+      <div class="panel-foot"><app-time-travel /><app-create-deal /></div>
+    </section>
+    <app-event-log class="panel" />
+  </div>
+} @else {
+  <p class="loading" role="status">{{ store.error() ?? 'Starting a chain and deploying the contract…' }}</p>
+}

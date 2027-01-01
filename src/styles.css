@@ -1,0 +1,20 @@
+@import '@fontsource-variable/familjen-grotesk';
+
+:root {
+  color-scheme: light;
+  --ground: #cdbcff;
+  --ground-deep: #b7a1f7;
+  --ink: #1c0f3f;
+  --ink-soft: #55457f;
+  --white: #ffffff;
+  --accent: #ff5429;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 'Familjen Grotesk Variable', system-ui, sans-serif; overflow-x: clip; }
+h2 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--accent); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; transition: transform .12s, opacity .2s; }
+button:not(:disabled):active { transform: scale(.97); }
+button:disabled { cursor: default; opacity: .55; }
+button.quiet { background: #e9e1ff; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; } }
